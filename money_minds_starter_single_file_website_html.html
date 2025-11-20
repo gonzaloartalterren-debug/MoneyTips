@@ -1,0 +1,121 @@
+import { useState } from "react";
+
+export default function MoneyTips() {
+  const [lang, setLang] = useState("es");
+
+  const t = {
+    es: {
+      title: "MoneyTips",
+      subtitle: "Servicios financieros claros, rápidos y para todos.",
+      heroBtn: "Empezar",
+      section1Title: "¿Qué ofrecemos?",
+      s1a: "Comparador de tarjetas y cuentas",
+      s1b: "Guías para ahorrar sin complicaciones",
+      s1c: "Asesoría financiera básica paso a paso",
+      contentTitle: "Conceptos básicos de finanzas (explicados fácil)",
+      content1Title: "¿Qué son las finanzas?",
+      content1Text: "Las finanzas tratan de tomar decisiones sobre el dinero: cómo conseguirlo, cómo usarlo y cómo hacerlo crecer. Por ejemplo, cuando decides si gastar o ahorrar tu paga semanal, ya estás haciendo finanzas.",
+      content2Title: "Ingresos y gastos",
+      content2Text: "Los ingresos son todo el dinero que entra (trabajo, regalos, ayuda familiar). Los gastos son el dinero que sale (comida, transporte, ocio). Para que tus finanzas estén bien, debes gastar menos de lo que ganas.",
+      content3Title: "Ahorro (fácil de entender)",
+      content3Text: "Ahorrar es guardar parte de tus ingresos en lugar de gastarlos. Imagina que quieres comprar algo caro: si apartas un poco cada semana, podrás conseguirlo sin endeudarte ni preocuparte. Es un hábito que te da libertad.",
+      content4Title: "Bienes: qué son y por qué importan",
+      content4Text: "Un bien es algo que tiene valor y que te pertenece: una bicicleta, un móvil, una casa, dinero ahorrado. Algunos bienes pueden aumentar su valor con el tiempo (como una casa), mientras que otros bajan (como un móvil). Saber esto te ayuda a decidir en qué merece la pena invertir.",
+      content5Title: "Por qué todo esto es importante",
+      content5Text: "Entender las finanzas te permite tomar buenas decisiones, evitar problemas económicos y construir una vida más tranquila. Si sabes cómo funciona tu dinero, podrás cumplir metas, evitar deudas y tener más control sobre tu futuro.",
+      footer: "© 2025 MoneyTips – Todos los derechos reservados"
+    },
+    en: {
+      title: "MoneyTips",
+      subtitle: "Clear and simple financial services for everyone.",
+      heroBtn: "Get Started",
+      section1Title: "What do we offer?",
+      s1a: "Credit card & bank account comparison",
+      s1b: "Easy saving guides",
+      s1c: "Basic step-by-step financial advice",
+      contentTitle: "Basic Financial Concepts (Clearly Explained)",
+      content1Title: "What Are Finances?",
+      content1Text: "Finance is about making decisions with money: how to get it, how to use it, and how to make it grow. For example, when you decide whether to spend or save your weekly allowance, you are already doing finance.",
+      content2Title: "Income and Expenses",
+      content2Text: "Income is all the money that comes in (work, gifts, family support). Expenses are the money that goes out (food, transport, entertainment). To keep your finances healthy, you need to spend less than you earn.",
+      content3Title: "Saving (Easy Explanation)",
+      content3Text: "Saving means keeping part of your income instead of spending it. Imagine you want something expensive: if you save a little each week, you can get it without debt or stress. It's a habit that gives you freedom.",
+      content4Title: "Assets: What They Are and Why They Matter",
+      content4Text: "An asset is something valuable that belongs to you: a bike, a phone, a house, your savings. Some assets increase in value over time (like a house), while others lose value (like a phone). Knowing this helps you decide what is worth investing in.",
+      content5Title: "Why All This Matters",
+      content5Text: "Understanding finance helps you make good decisions, avoid money problems, and build a calmer life. If you know how your money works, you can reach goals, avoid debt, and have more control over your future.",
+      footer: "© 2025 MoneyTips – All rights reserved"
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-gray-50 text-gray-800">
+      <header className="p-6 flex justify-between items-center shadow bg-white">
+        <h1 className="text-2xl font-bold">{t[lang].title}</h1>
+        <div>
+          <button
+            className={`px-3 py-1 rounded-l ${lang === "es" ? "bg-black text-white" : "bg-gray-200"}`}
+            onClick={() => setLang("es")}
+          >ES</button>
+          <button
+            className={`px-3 py-1 rounded-r ${lang === "en" ? "bg-black text-white" : "bg-gray-200"}`}
+            onClick={() => setLang("en")}
+          >EN</button>
+        </div>
+      </header>
+
+      <section className="text-center py-20 px-4">
+        <h2 className="text-4xl font-bold mb-4">{t[lang].subtitle}</h2>
+        <button className="mt-4 px-6 py-3 bg-blue-600 text-white rounded-xl text-lg shadow">{t[lang].heroBtn}</button>
+      </section>
+
+      <section className="px-6 py-10 grid md:grid-cols-3 gap-6">
+        <div className="p-6 bg-white rounded-2xl shadow text-center">
+          <h3 className="font-semibold mb-2">{t[lang].section1Title}</h3>
+          <p>{t[lang].s1a}</p>
+        </div>
+        <div className="p-6 bg-white rounded-2xl shadow text-center">
+          <h3 className="font-semibold mb-2">{t[lang].section1Title}</h3>
+          <p>{t[lang].s1b}</p>
+        </div>
+        <div className="p-6 bg-white rounded-2xl shadow text-center">
+          <h3 className="font-semibold mb-2">{t[lang].section1Title}</h3>
+          <p>{t[lang].s1c}</p>
+        </div>
+      </section>
+
+      <section className="px-6 py-12 bg-blue-50 mt-10 rounded-2xl max-w-4xl mx-auto text-lg leading-relaxed">
+        <h2 className="text-3xl font-bold mb-6 text-center">{t[lang].contentTitle}</h2>
+        <div className="space-y-8">
+          <div>
+            <h3 className="font-semibold text-xl mb-2">{t[lang].content1Title}</h3>
+            <p>{t[lang].content1Text}</p>
+          </div>
+          <div>
+            <h3 className="font-semibold text-xl mb-2">{t[lang].content2Title}</h3>
+            <p>{t[lang].content2Text}</p>
+          </div>
+          <div>
+            <h3 className="font-semibold text-xl mb-2">{t[lang].content3Title}</h3>
+            <p>{t[lang].content3Text}</p>
+          </div>
+          <div>
+            <h3 className="font-semibold text-xl mb-2">{t[lang].content4Title}</h3>
+            <p>{t[lang].content4Text}</p>
+          </div>
+          <div>
+            <h3 className="font-semibold text-xl mb-2">{t[lang].content5Title}</h3>
+            <p>{t[lang].content5Text}</p>
+          </div>
+        </div>
+      </section>
+
+      <footer className="text-center py-6 text-sm text-gray-600">
+        {t[lang].footer}
+        <div className="mt-2 font-semibold">
+          {lang === "es" ? "Dominio oficial: " : "Official domain: "} moneytips.com
+        </div>
+      </footer>
+    </div>
+  );
+}
